@@ -35,20 +35,18 @@ public class ControladorBuscaminas {
 		boolean ejecutando = true;
 		while (ejecutando) {
 			vista.mostrarMenuPrincipal();
-			try {
-				int opcion = vista.leerOpcion("Elige una opcion: ");
-				switch (opcion) {
-				case 1 -> iniciarNuevaPartida();
-				case 2 -> cargarPartidaGuardada();
-				case 3 -> {
-					vista.mostrarMensaje("Gracias por jugar Buscaminas. Hasta pronto!");
-					ejecutando = false;
-				}
-				default -> vista.mostrarError("Opcion invalida. Ingresa un numero entre 1 y 3.");
-				}
-			} catch (InputMismatchException e) {
-				vista.limpiarEntrada();
-				vista.mostrarError("Entrada invalida. Debes ingresar un numero entero.");
+			int opcion = leerOpcionSegura("Elige una opcion: ");
+			if (opcion == -1) {
+				continue;
+			}
+			switch (opcion) {
+			case 1 -> iniciarNuevaPartida();
+			case 2 -> cargarPartidaGuardada();
+			case 3 -> {
+				vista.mostrarMensaje("Gracias por jugar Buscaminas. Hasta pronto!");
+				ejecutando = false;
+			}
+			default -> vista.mostrarError("Opcion invalida. Ingresa un numero entre 1 y 3.");
 			}
 		}
 		vista.cerrar();
@@ -83,23 +81,31 @@ public class ControladorBuscaminas {
 		while (enPartida && tablero.getEstado() == EstadoJuego.EN_CURSO) {
 			vista.mostrarTablero(tablero, jugador, false);
 			vista.mostrarMenuAcciones();
-			try {
-				int opcion = vista.leerOpcion("Elige una accion: ");
-				switch (opcion) {
-				case 1 -> procesarDescubrir();
-				case 2 -> procesarMarcar();
-				case 3 -> guardarPartidaActual();
-				case 4 -> enPartida = false;
-				default -> vista.mostrarError("Accion invalida. Ingresa un numero entre 1 y 4.");
-				}
-			} catch (InputMismatchException e) {
-				vista.limpiarEntrada();
-				vista.mostrarError("Entrada invalida. Debes ingresar un numero entero.");
+			int opcion = leerOpcionSegura("Elige una accion: ");
+			if (opcion == -1) {
+				continue;
+			}
+			switch (opcion) {
+			case 1 -> procesarDescubrir();
+			case 2 -> procesarMarcar();
+			case 3 -> guardarPartidaActual();
+			case 4 -> enPartida = false;
+			default -> vista.mostrarError("Accion invalida. Ingresa un numero entre 1 y 4.");
 			}
 		}
 		if (tablero.getEstado() != EstadoJuego.EN_CURSO) {
 			vista.mostrarTablero(tablero, jugador, true);
 			vista.mostrarResultadoFinal(tablero, jugador);
+		}
+	}
+
+	private int leerOpcionSegura(String etiqueta) {
+		try {
+			return vista.leerOpcion(etiqueta);
+		} catch (InputMismatchException e) {
+			vista.limpiarEntrada();
+			vista.mostrarError("Entrada invalida. Debes ingresar un numero entero.");
+			return -1;
 		}
 	}
 
