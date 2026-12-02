@@ -15,6 +15,7 @@ bin/
 hs_err_pid*
 
 # Archivos de partidas guardadas durante pruebas locales
+partidas/
 *.dat
 *.ser
 
