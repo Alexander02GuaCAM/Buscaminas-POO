@@ -1,0 +1,23 @@
+# Archivos compilados de Java / Eclipse
+bin/
+*.class
+
+# Empaquetados
+*.jar
+*.war
+*.ear
+
+# Temporales y logs
+*.log
+*.tmp
+*.bak
+*.swp
+hs_err_pid*
+
+# Archivos de partidas guardadas durante pruebas locales
+*.dat
+*.ser
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
