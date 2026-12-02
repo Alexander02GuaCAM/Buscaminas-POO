@@ -1,11 +1,11 @@
 package persistencia;
 
-import java.io.FileInputStream;
 import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
@@ -24,7 +24,8 @@ public class GestorPersistenciaBinaria implements IGestorPartida {
 		if (carpetaPadre != null) {
 			Files.createDirectories(carpetaPadre);
 		}
-		try (ObjectOutputStream salida = new ObjectOutputStream(new FileOutputStream(ruta.toFile()))) {
+		try (OutputStream archivo = Files.newOutputStream(ruta);
+				ObjectOutputStream salida = new ObjectOutputStream(archivo)) {
 			salida.writeObject(partida);
 		}
 	}
@@ -36,7 +37,8 @@ public class GestorPersistenciaBinaria implements IGestorPartida {
 		if (!Files.isRegularFile(ruta)) {
 			throw new FileNotFoundException("No se encontró una partida guardada en: " + rutaArchivo);
 		}
-		try (ObjectInputStream entrada = new ObjectInputStream(new FileInputStream(ruta.toFile()))) {
+		try (InputStream archivo = Files.newInputStream(ruta);
+				ObjectInputStream entrada = new ObjectInputStream(archivo)) {
 			Object objeto = entrada.readObject();
 			if (!(objeto instanceof Partida partida)) {
 				throw new IOException("El archivo no contiene una partida válida.");
